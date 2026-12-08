@@ -5,11 +5,11 @@
 ###
 
 import sys
-from salome.kernel import salome
+import salome
 import os
 
 salome.salome_init()
-from salome.kernel import salome_notebook
+import salome_notebook
 notebook = salome_notebook.NoteBook()
 import os
 sys.path.insert(0, f'{os.environ["PWD"]}/archive_meshes')
@@ -18,10 +18,10 @@ sys.path.insert(0, f'{os.environ["PWD"]}/archive_meshes')
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 
 geompy = geomBuilder.New()
@@ -41,7 +41,7 @@ geompy.addToStudy( Sphere_1, 'Sphere_1' )
 ### SMESH component
 ###
 
-from salome.kernel import  SMESH, SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()

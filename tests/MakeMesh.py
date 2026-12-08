@@ -1,6 +1,6 @@
 import os
 import tempfile
-from salome.kernel import salome
+import salome
 import subprocess
 
 ROOT_PATH = '.'
@@ -30,7 +30,7 @@ def load_geometry(input_file):
     try:
         exec(compile(open(input_file, 'rb').read(), input_file, 'exec'))
 
-        from salome.kernel import SMESH
+        import SMESH
         from salome.smesh import smeshBuilder
         smesh = smeshBuilder.New()
 
